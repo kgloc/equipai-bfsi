@@ -156,9 +156,10 @@ const lendingJourney = [
     icon: PhoneCall,
     gradient: "from-rose-500 to-rose-700",
     color: "rose",
-    title: "Collections & Recovery AI",
-    desc: "Delinquency prediction (DPD 0→30→90), intelligent collection strategy, automated payment reminders via WhatsApp/SMS/IVR, field agent allocation, and NPA recovery workflows.",
-    badges: ["DPD Prediction", "WhatsApp Reminders", "Field Agent AI", "NPA Recovery", "Settlement Engine"],
+    title: "AI-Powered Collections Suite",
+    desc: "Full-stack collections platform driven by an AI Agent that autonomously manages the entire recovery lifecycle — from early bucket to NPA — without manual supervision.",
+    badges: ["DPD 0→30→60→90", "AI Agent Dispatch", "Smart Allocation", "WhatsApp / IVR / SMS", "Field Agent App", "NPA Recovery", "Settlement Engine", "Legal Automation"],
+    highlight: true,
   },
 ];
 
@@ -290,6 +291,87 @@ export default function Services() {
               </motion.div>
             ))}
           </div>
+
+          {/* ── Collection Suite spotlight ── */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+            className="mt-8 rounded-2xl border border-rose-200 bg-rose-50 overflow-hidden">
+            {/* Header */}
+            <div className="px-8 py-6 border-b border-rose-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-rose-700 flex items-center justify-center shadow-md flex-shrink-0">
+                  <PhoneCall className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <h3 className="text-base font-black text-slate-900">AI-Powered Collections Suite</h3>
+                    <span className="text-[9px] px-2 py-0.5 rounded bg-rose-600 text-white font-bold uppercase tracking-wider">Full Stack</span>
+                  </div>
+                  <p className="text-slate-500 text-xs">One AI Agent manages the entire collections lifecycle — zero manual supervision required</p>
+                </div>
+              </div>
+              <a href="#contact" className="flex-shrink-0 px-5 py-2.5 bg-rose-600 text-white font-semibold rounded-xl text-sm hover:bg-rose-700 transition-all shadow-md hover:-translate-y-0.5 whitespace-nowrap">
+                See a Demo →
+              </a>
+            </div>
+
+            {/* Features grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-rose-100">
+              {[
+                {
+                  title: "Intelligent Account Allocation",
+                  desc: "AI Agent auto-assigns overdue accounts to field agents based on geo-proximity, agent capacity, case complexity, language match, and historical recovery rates — no manager intervention needed.",
+                  icon: "🎯",
+                },
+                {
+                  title: "Bucket-wise Strategy Engine",
+                  desc: "Different collection playbooks for DPD 0–30 (soft reminders), 31–60 (escalation), 61–90 (legal notice trigger), 90+ (NPA legal / settlement). Fully automated transitions.",
+                  icon: "📊",
+                },
+                {
+                  title: "Omnichannel Outreach",
+                  desc: "AI Agent fires WhatsApp messages, SMS, automated IVR calls, and email at the optimal time-of-day per borrower — personalised tone based on payment history and risk profile.",
+                  icon: "📲",
+                },
+                {
+                  title: "Field Agent Mobile App",
+                  desc: "Agent app with live route optimisation, borrower profile, payment collection (UPI / cash), geo-tagged visit log, outcome capture, and real-time supervisor dashboard.",
+                  icon: "📍",
+                },
+                {
+                  title: "Settlement & Waiver Engine",
+                  desc: "Rules-based settlement offer generation (OTS / part-payment) for NPA accounts. Approvals routed automatically within defined authority limits — no manual escalation chain.",
+                  icon: "🤝",
+                },
+                {
+                  title: "Legal & Arbitration Automation",
+                  desc: "Auto-generate SARFAESI notices, Section 138 (cheque bounce) filings, demand letters, and arbitration triggers for 90+ DPD accounts — with document management and tracking.",
+                  icon: "⚖️",
+                },
+              ].map((f, i) => (
+                <div key={i} className="bg-white px-6 py-5">
+                  <div className="text-2xl mb-3">{f.icon}</div>
+                  <h4 className="text-sm font-bold text-slate-900 mb-2">{f.title}</h4>
+                  <p className="text-slate-500 text-xs leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Stats strip */}
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-rose-100 border-t border-rose-100 bg-white">
+              {[
+                { v: "40%",  l: "Higher recovery rate vs manual" },
+                { v: "< 2h", l: "Account-to-agent allocation time" },
+                { v: "80%",  l: "Reduction in collection ops cost" },
+                { v: "Zero", l: "Manual allocation decisions needed" },
+              ].map((s, i) => (
+                <div key={i} className="text-center py-5 px-4">
+                  <div className="text-xl font-black text-rose-600 mb-0.5">{s.v}</div>
+                  <div className="text-xs text-slate-500">{s.l}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
 
           {/* Compliance footer */}
           <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}

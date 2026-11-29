@@ -1,134 +1,322 @@
 "use client";
 import { motion } from "framer-motion";
-import { AppWindow, Bot, Zap, BarChart3, LayoutDashboard, Rocket, Map } from "lucide-react";
+import {
+  AppWindow, Bot, Zap, BarChart3, LayoutDashboard, Rocket, Map,
+  ScanFace, FileSearch, CreditCard, BrainCircuit, Settings2,
+  Gift, FileSignature, Landmark, PhoneCall, Shield
+} from "lucide-react";
 
-const services = [
+/* ── Platform capabilities ── */
+const platforms = [
   {
     icon: AppWindow,
     gradient: "from-blue-500 to-blue-700",
-    bg: "bg-blue-50",
-    iconColor: "text-blue-600",
     border: "border-blue-100",
+    tag: "bg-blue-50 text-blue-700",
     title: "BFSI Applications",
-    desc: "Custom-built web and mobile applications for banking, lending, wealth management and insurance — designed for Indian regulatory requirements and scale.",
+    desc: "Custom web & mobile apps for banking, lending, wealth management and insurance — built for Indian regulatory scale.",
     tags: ["Loan Origination", "Wealth Portal", "Claims App"],
   },
   {
     icon: Bot,
     gradient: "from-violet-500 to-violet-700",
-    bg: "bg-violet-50",
-    iconColor: "text-violet-600",
     border: "border-violet-100",
+    tag: "bg-violet-50 text-violet-700",
     title: "AI Agents",
-    desc: "Autonomous AI agents that work 24/7 — handling credit assessments, customer queries, compliance checks, and trade signal execution without human intervention.",
+    desc: "Autonomous agents handling credit assessments, compliance checks, and customer queries 24/7 — zero human intervention.",
     tags: ["Credit Agent", "Compliance Bot", "Risk Monitor"],
   },
   {
     icon: Zap,
     gradient: "from-amber-500 to-orange-600",
-    bg: "bg-amber-50",
-    iconColor: "text-amber-600",
     border: "border-amber-100",
+    tag: "bg-amber-50 text-amber-700",
     title: "Process Automation",
-    desc: "End-to-end automation of BFSI workflows — KYC, loan disbursement, reconciliation, regulatory reporting — cutting manual effort by 80%.",
+    desc: "End-to-end automation of KYC, loan disbursement, reconciliation, and regulatory reporting — 80% less manual effort.",
     tags: ["KYC Automation", "Reconciliation", "RBI Reporting"],
   },
   {
     icon: BarChart3,
     gradient: "from-cyan-500 to-blue-600",
-    bg: "bg-cyan-50",
-    iconColor: "text-cyan-600",
     border: "border-cyan-100",
+    tag: "bg-cyan-50 text-cyan-700",
     title: "Advanced Analytics",
-    desc: "Deep analytical models for NPA prediction, portfolio attribution, customer segmentation, and macro-economic scenario analysis — built on your own data.",
+    desc: "NPA prediction, portfolio attribution, customer segmentation, and macro-economic scenario analysis on your data.",
     tags: ["NPA Prediction", "Churn Model", "Scenario Analysis"],
   },
   {
     icon: LayoutDashboard,
     gradient: "from-emerald-500 to-teal-600",
-    bg: "bg-emerald-50",
-    iconColor: "text-emerald-600",
     border: "border-emerald-100",
+    tag: "bg-emerald-50 text-emerald-700",
     title: "Real-Time Dashboards",
-    desc: "Live operational dashboards for C-suite, risk teams, and operations — replacing Excel and costly BI tools with purpose-built BFSI intelligence panels.",
+    desc: "Live C-suite, risk, and ops dashboards replacing Excel and costly BI tools with purpose-built BFSI intelligence.",
     tags: ["Treasury Board", "Risk Dashboard", "Branch Analytics"],
   },
   {
     icon: Rocket,
     gradient: "from-rose-500 to-pink-600",
-    bg: "bg-rose-50",
-    iconColor: "text-rose-600",
     border: "border-rose-100",
+    tag: "bg-rose-50 text-rose-700",
     title: "Digital Transformation",
-    desc: "Full-spectrum digital transformation — from legacy core banking integration to cloud migration, API-first architecture, and AI-ready data infrastructure.",
+    desc: "Full-spectrum transformation — legacy core banking integration, cloud migration, API-first architecture and AI-ready data infrastructure.",
     tags: ["Core Banking API", "Cloud Migration", "Data Platform"],
   },
 ];
 
+/* ── Full lending journey ── */
+const lendingJourney = [
+  {
+    step: "01",
+    icon: AppWindow,
+    gradient: "from-slate-600 to-slate-800",
+    color: "blue",
+    title: "Customer Login & Identity",
+    desc: "Mobile OTP, SSO, and device fingerprinting for secure, frictionless borrower authentication with dedup & blacklist screening.",
+    badges: ["Mobile OTP", "SSO", "Device Fingerprint", "Dedup Check"],
+  },
+  {
+    step: "02",
+    icon: ScanFace,
+    gradient: "from-blue-500 to-blue-700",
+    color: "blue",
+    title: "eKYC & Digital Onboarding",
+    desc: "PAN verification via ITD, Aadhaar OTP / Offline XML, Video KYC (VKYC), CKYC registry fetch, DigiLocker document pull, and OCR-based form prefill.",
+    badges: ["PAN Verify", "Aadhaar OTP / Offline", "Video KYC", "CKYC Registry", "DigiLocker", "OCR Prefill"],
+    highlight: true,
+  },
+  {
+    step: "03",
+    icon: FileSearch,
+    gradient: "from-indigo-500 to-indigo-700",
+    color: "indigo",
+    title: "Bank Statement Analyzer",
+    desc: "Parse PDF statements or fetch via Account Aggregator (AA) — extract income, EMI obligations, bounce patterns, salary credits, irregular cash flows, and fraudulent manipulation signals.",
+    badges: ["AA Integration", "PDF Parsing", "Income Detection", "EMI Obligation", "Bounce Analysis", "Fraud Signals"],
+    highlight: true,
+  },
+  {
+    step: "04",
+    icon: CreditCard,
+    gradient: "from-violet-500 to-violet-700",
+    color: "violet",
+    title: "Bureau Integration",
+    desc: "One-click pulls from CIBIL, Experian, CRIF, and Equifax. Score parsing, tradeline analysis, DPD history, written-off accounts, and enquiry spike detection.",
+    badges: ["CIBIL", "Experian", "CRIF", "Equifax", "Score Parse", "DPD Analysis"],
+  },
+  {
+    step: "05",
+    icon: BrainCircuit,
+    gradient: "from-blue-600 to-indigo-700",
+    color: "blue",
+    title: "Credit Underwriting Engine",
+    desc: "ML-based credit scorecard combining bureau, BSA, GST, and ITR data. Customisable scorecards per product — HL, PL, BL, LAP, BNPL. Reject, refer, and approve decisions with reason codes.",
+    badges: ["ML Scorecard", "GST Analysis", "ITR Integration", "Risk Tiering", "Reason Codes", "BNPL Model"],
+    highlight: true,
+  },
+  {
+    step: "06",
+    icon: Settings2,
+    gradient: "from-amber-500 to-amber-700",
+    color: "amber",
+    title: "BRE — Business Rules Engine",
+    desc: "No-code rules studio for eligibility, policy, and pricing rules. Configure FOIR caps, LTV limits, bureau cutoffs, geographic restrictions, and product-specific criteria without engineering.",
+    badges: ["FOIR / LTV Rules", "Bureau Cutoffs", "Policy Engine", "Pricing Rules", "No-Code Studio", "Instant Updates"],
+    highlight: true,
+  },
+  {
+    step: "07",
+    icon: Gift,
+    gradient: "from-emerald-500 to-teal-600",
+    color: "emerald",
+    title: "Loan Offer Generation",
+    desc: "Personalised offer engine — amount, tenure, ROI, and processing fee — based on risk tier, product eligibility, and lender policy. Multi-offer comparison for the borrower.",
+    badges: ["Risk-Based Pricing", "Multi-Product Offers", "Offer Comparison", "Tenure Optimiser"],
+  },
+  {
+    step: "08",
+    icon: FileSignature,
+    gradient: "from-teal-500 to-cyan-600",
+    color: "teal",
+    title: "eSign & Loan Agreement",
+    desc: "Legally valid eSign via Aadhaar eSign / DSC / OTP-based e-stamping. Auto-generate sanction letters, loan agreements, NACH mandates, and ECS setup.",
+    badges: ["Aadhaar eSign", "e-Stamp", "NACH Mandate", "ECS Setup", "Auto Agreement"],
+  },
+  {
+    step: "09",
+    icon: Landmark,
+    gradient: "from-cyan-500 to-blue-600",
+    color: "cyan",
+    title: "Disbursement Engine",
+    desc: "IMPS / NEFT / UPI disbursement with maker-checker workflows, limit controls, escrow management, and real-time disbursement tracking dashboard.",
+    badges: ["IMPS / NEFT / UPI", "Maker-Checker", "Escrow Mgmt", "Live Tracking"],
+  },
+  {
+    step: "10",
+    icon: PhoneCall,
+    gradient: "from-rose-500 to-rose-700",
+    color: "rose",
+    title: "Collections & Recovery AI",
+    desc: "Delinquency prediction (DPD 0→30→90), intelligent collection strategy, automated payment reminders via WhatsApp/SMS/IVR, field agent allocation, and NPA recovery workflows.",
+    badges: ["DPD Prediction", "WhatsApp Reminders", "Field Agent AI", "NPA Recovery", "Settlement Engine"],
+  },
+];
+
+const colorBadge: Record<string, string> = {
+  blue:   "bg-blue-50 text-blue-700 border-blue-200",
+  indigo: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  violet: "bg-violet-50 text-violet-700 border-violet-200",
+  amber:  "bg-amber-50 text-amber-700 border-amber-200",
+  emerald:"bg-emerald-50 text-emerald-700 border-emerald-200",
+  teal:   "bg-teal-50 text-teal-700 border-teal-200",
+  cyan:   "bg-cyan-50 text-cyan-700 border-cyan-200",
+  rose:   "bg-rose-50 text-rose-700 border-rose-200",
+  slate:  "bg-slate-50 text-slate-700 border-slate-200",
+};
+
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="text-center mb-16">
-          <div className="badge-blue mx-auto mb-5 w-fit">What We Build</div>
-          <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
-            7 Ways We Transform<br />
-            <span className="text-blue-600">Your BFSI Business</span>
-          </h2>
-          <p className="text-slate-500 text-base max-w-2xl mx-auto">
-            From bespoke applications to autonomous AI agents — every capability is built specifically for the complexity of Indian financial services.
-          </p>
-        </motion.div>
+    <section id="services" className="relative bg-white">
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              transition={{ delay: i * 0.07 }}
-              className={`card p-7 group border ${s.border}`}>
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-5 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                <s.icon className="w-5 h-5 text-white" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900 mb-2">{s.title}</h3>
-              <p className="text-slate-500 text-sm leading-relaxed mb-4">{s.desc}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {s.tags.map((tag) => (
-                  <span key={tag} className={`text-[10px] px-2.5 py-1 rounded-full ${s.bg} ${s.iconColor} font-semibold`}>{tag}</span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      {/* ── Part 1: Platform capabilities ── */}
+      <div className="py-24 border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="text-center mb-16">
+            <div className="badge-blue mx-auto mb-5 w-fit">Platform Capabilities</div>
+            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+              What We Build for <span className="text-blue-600">BFSI</span>
+            </h2>
+            <p className="text-slate-500 text-base max-w-2xl mx-auto">
+              Every capability is purpose-engineered for the complexity of Indian financial services — not generic tools adapted for finance.
+            </p>
+          </motion.div>
 
-        {/* DIY Journey — featured card */}
-        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          transition={{ delay: 0.42 }}
-          className="mt-6 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-blue-50 p-8 group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-6">
-            <div className="flex-shrink-0">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
-                <Map className="w-7 h-7 text-white" />
-              </div>
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                <h3 className="text-lg font-bold text-slate-900">DIY Journey — Build AI Yourself</h3>
-                <span className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold uppercase tracking-wider">New</span>
-              </div>
-              <p className="text-slate-600 text-sm leading-relaxed max-w-3xl">
-                Your internal teams don&apos;t need to wait for us. Use our pre-built BFSI AI templates, no-code workflow builder, and sandbox environment to prototype and ship AI solutions independently — with our architects on standby for guidance.
-              </p>
-              <div className="flex flex-wrap gap-2 mt-3">
-                {["No-Code Workflow Builder", "BFSI Model Library", "AI Sandbox Environment", "Expert Hotline", "Deployment Accelerator"].map((tag) => (
-                  <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-white border border-indigo-200 text-indigo-600 font-medium">{tag}</span>
-                ))}
-              </div>
-            </div>
-            <a href="#contact" className="flex-shrink-0 px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl text-sm hover:bg-indigo-700 transition-all shadow-md shadow-indigo-500/20 hover:-translate-y-0.5 whitespace-nowrap">
-              Start Your Journey →
-            </a>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {platforms.map((s, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className={`card p-7 group border ${s.border}`}>
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-5 shadow-md group-hover:scale-110 transition-transform duration-300`}>
+                  <s.icon className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="text-base font-bold text-slate-900 mb-2">{s.title}</h3>
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">{s.desc}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {s.tags.map((tag) => (
+                    <span key={tag} className={`text-[10px] px-2.5 py-1 rounded-full font-semibold ${s.tag}`}>{tag}</span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </div>
-        </motion.div>
+
+          {/* DIY Journey featured card */}
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ delay: 0.42 }}
+            className="mt-6 rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 to-blue-50 p-8 group hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md">
+            <div className="flex flex-col lg:flex-row lg:items-center gap-6">
+              <div className="flex-shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300">
+                  <Map className="w-7 h-7 text-white" />
+                </div>
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-3 mb-2">
+                  <h3 className="text-lg font-bold text-slate-900">DIY Journey — Build AI Yourself</h3>
+                  <span className="text-[10px] px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold uppercase tracking-wider">New</span>
+                </div>
+                <p className="text-slate-600 text-sm leading-relaxed max-w-3xl">
+                  Your internal teams don&apos;t need to wait. Use our pre-built BFSI AI templates, no-code workflow builder, and sandbox environment to build and ship AI solutions independently — with our architects on standby.
+                </p>
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {["No-Code Workflow Builder", "BFSI Model Library", "AI Sandbox", "Expert Hotline", "Deployment Accelerator"].map((tag) => (
+                    <span key={tag} className="text-[10px] px-2.5 py-1 rounded-full bg-white border border-indigo-200 text-indigo-600 font-medium">{tag}</span>
+                  ))}
+                </div>
+              </div>
+              <a href="#contact" className="flex-shrink-0 px-6 py-3 bg-indigo-600 text-white font-semibold rounded-xl text-sm hover:bg-indigo-700 transition-all shadow-md hover:-translate-y-0.5 whitespace-nowrap">
+                Start Your Journey →
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* ── Part 2: Full Indian lending journey ── */}
+      <div className="py-24 section-stripe">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            className="text-center mb-16">
+            <div className="badge-blue mx-auto mb-5 w-fit">Lending Technology Suite</div>
+            <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+              End-to-End <span className="text-blue-600">Loan Origination Stack</span>
+            </h2>
+            <p className="text-slate-500 text-base max-w-2xl mx-auto">
+              From customer login to disbursement — every module of the Indian lending journey, built, integrated, and compliant. Plug in the pieces you need or take the full stack.
+            </p>
+          </motion.div>
+
+          {/* Journey flow — 2 column grid with step numbers */}
+          <div className="grid md:grid-cols-2 gap-5">
+            {lendingJourney.map((step, i) => (
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.05 }}
+                className={`bg-white rounded-2xl border p-6 group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden ${
+                  step.highlight ? "border-blue-200 shadow-md shadow-blue-50 ring-1 ring-blue-100" : "border-slate-200 shadow-sm hover:shadow-md"
+                }`}>
+                {/* Step watermark */}
+                <div className="absolute top-3 right-5 text-4xl font-black text-slate-100 select-none">{step.step}</div>
+
+                <div className="flex items-start gap-4">
+                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${step.gradient} flex items-center justify-center shadow-md flex-shrink-0 group-hover:scale-110 transition-transform duration-300`}>
+                    <step.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
+                      {step.highlight && (
+                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-600 text-white font-bold uppercase tracking-wider flex-shrink-0">Core</span>
+                      )}
+                    </div>
+                    <p className="text-slate-500 text-xs leading-relaxed mb-3">{step.desc}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {step.badges.map((b) => (
+                        <span key={b} className={`text-[10px] px-2 py-0.5 rounded-full border font-medium ${colorBadge[step.color]}`}>{b}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Compliance footer */}
+          <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="mt-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-7">
+            <div className="flex items-start gap-4">
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-md flex-shrink-0">
+                <Shield className="w-5 h-5 text-white" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-slate-900 mb-2">Built for Indian Regulatory Compliance</h3>
+                <p className="text-slate-500 text-xs leading-relaxed mb-3">
+                  Every module is compliant with RBI Master Directions, SEBI guidelines, IRDAI regulations, and DPDP Act 2023. Data residency within India, end-to-end encryption, and full audit trails as standard.
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    "RBI Master Directions", "SEBI Guidelines", "IRDAI Regulations",
+                    "DPDP Act 2023", "PCI-DSS", "ISO 27001", "Data Residency — India",
+                    "SOC 2 Type II",
+                  ].map((c) => (
+                    <span key={c} className="text-[10px] px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-medium">{c}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Stats from "@/components/Stats";
 import Services from "@/components/Services";
+import LoanJourneyFlow from "@/components/LoanJourneyFlow";
 import Solutions from "@/components/Solutions";
 import Journey from "@/components/Journey";
 import Industries from "@/components/Industries";
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <Stats />
       <Services />
+      <LoanJourneyFlow />
       <Solutions />
       <Journey />
       <Industries />

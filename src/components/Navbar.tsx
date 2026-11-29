@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "Services",   href: "#services"   },
-  { label: "Solutions",  href: "#solutions"  },
-  { label: "Journey",    href: "#journey"    },
-  { label: "Industries", href: "#industries" },
-  { label: "Contact",    href: "#contact"    },
+  { label: "Services",     href: "#services"      },
+  { label: "Loan Journey", href: "#loan-journey"  },
+  { label: "Solutions",    href: "#solutions"     },
+  { label: "Industries",   href: "#industries"    },
+  { label: "Contact",      href: "#contact"       },
 ];
 
 export default function Navbar() {

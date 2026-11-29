@@ -11,7 +11,7 @@ const perks = [
 
 export default function CTA() {
   return (
-    <section id="contact" className="relative py-28 bg-white overflow-hidden">
+    <section id="contact" className="relative py-20 bg-white overflow-hidden">
       {/* Decorative gradient background */}
       <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 100%,rgba(37,99,235,.05),transparent)" }} />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />

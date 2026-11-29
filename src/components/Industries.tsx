@@ -67,10 +67,10 @@ const industries = [
 
 export default function Industries() {
   return (
-    <section id="industries" className="relative py-24 section-stripe">
+    <section id="industries" className="relative py-20 section-stripe">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="text-center mb-16">
+          className="text-center mb-12">
           <div className="badge-blue mx-auto mb-5 w-fit">Who We Serve</div>
           <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
             Every Segment of Indian <span className="text-blue-600">Financial Services</span>

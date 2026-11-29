@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   AppWindow, Bot, Zap, BarChart3, LayoutDashboard, Rocket, Map,
   ScanFace, FileSearch, CreditCard, BrainCircuit, Settings2,
-  Gift, FileSignature, Landmark, PhoneCall, Shield
+  Gift, FileSignature, Landmark, PhoneCall, Shield, Users
 } from "lucide-react";
 
 /* ── Platform capabilities ── */
@@ -62,6 +62,24 @@ const platforms = [
     desc: "Full-spectrum transformation — legacy core banking integration, cloud migration, API-first architecture and AI-ready data infrastructure.",
     tags: ["Core Banking API", "Cloud Migration", "Data Platform"],
   },
+  {
+    icon: Bot,
+    gradient: "from-teal-500 to-cyan-600",
+    border: "border-teal-100",
+    tag: "bg-teal-50 text-teal-700",
+    title: "Customer Service Bot",
+    desc: "AI-powered conversational bot handling loan status, EMI queries, KYC updates, and complaints across WhatsApp, web chat, and IVR — 24/7, in 10+ Indian languages.",
+    tags: ["WhatsApp Bot", "IVR Integration", "Multilingual", "Loan Query", "Complaint Mgmt"],
+  },
+  {
+    icon: Users,
+    gradient: "from-indigo-500 to-indigo-700",
+    border: "border-indigo-100",
+    tag: "bg-indigo-50 text-indigo-700",
+    title: "CRM for BFSI",
+    desc: "Purpose-built CRM for lenders and insurers — lead management, borrower lifecycle tracking, relationship manager dashboards, follow-up automation, and 360° customer view.",
+    tags: ["Lead Pipeline", "Borrower 360°", "RM Dashboard", "Follow-up AI", "Policy Tracking"],
+  },
 ];
 
 /* ── Full lending journey ── */
@@ -110,8 +128,8 @@ const lendingJourney = [
     gradient: "from-blue-600 to-indigo-700",
     color: "blue",
     title: "Credit Underwriting Engine",
-    desc: "ML-based credit scorecard combining bureau, BSA, GST, and ITR data. Customisable scorecards per product — HL, PL, BL, LAP, BNPL. Reject, refer, and approve decisions with reason codes.",
-    badges: ["ML Scorecard", "GST Analysis", "ITR Integration", "Risk Tiering", "Reason Codes", "BNPL Model"],
+    desc: "AI analyses every loan application end-to-end — bureau data, bank statements, GST returns, and ITR — and generates a comprehensive risk scorecard with score, tier, reason codes, and approve/refer/reject decision. Fully customisable per product: HL, PL, BL, LAP, BNPL, MFI.",
+    badges: ["AI Scorecard per Application", "GST + ITR Analysis", "Risk Tiering", "Approve / Refer / Reject", "Reason Codes", "HL / PL / BL / LAP / BNPL"],
     highlight: true,
   },
   {

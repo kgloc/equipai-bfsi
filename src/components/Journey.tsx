@@ -59,10 +59,10 @@ const steps = [
 
 export default function Journey() {
   return (
-    <section id="journey" className="relative py-24 bg-white">
+    <section id="journey" className="relative py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="text-center mb-16">
+          className="text-center mb-12">
           <div className="badge-blue mx-auto mb-5 w-fit">How It Works</div>
           <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
             Your Transformation <span className="text-blue-600">Journey</span>

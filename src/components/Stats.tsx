@@ -3,10 +3,10 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 
 const stats = [
-  { value: 50, suffix: "%+", label: "Reduction in BI Tool Costs" },
-  { value: 300, suffix: "ms", label: "Average Alert Latency" },
-  { value: 40, suffix: "+", label: "BFSI Clients Deployed" },
-  { value: 99, suffix: ".9%", label: "Dashboard Uptime SLA" },
+  { value: 50,  suffix: "%+",  label: "Reduction in Ops Cost",        sub: "Avg. across clients"       },
+  { value: 300, suffix: "ms",  label: "Live Alert Latency",            sub: "P99 across deployments"    },
+  { value: 40,  suffix: "+",   label: "BFSI Institutions Deployed",    sub: "Banks, NBFCs, AMCs"        },
+  { value: 10,  suffix: " wks",label: "Average Go-Live Time",          sub: "From signed contract"      },
 ];
 
 function CountUp({ to, suffix }: { to: number; suffix: string }) {
@@ -29,18 +29,23 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
 
 export default function Stats() {
   return (
-    <section className="relative py-16">
+    <section className="relative py-14">
       <div className="absolute inset-0 glass" />
-      <div className="absolute inset-0" style={{ background: "linear-gradient(to right,rgba(59,130,246,.08),rgba(139,92,246,.08),rgba(6,182,212,.08))" }} />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(to right,rgba(59,130,246,.06),rgba(99,102,241,.06),rgba(59,130,246,.06))" }} />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-500/20 to-transparent" />
+
       <div className="relative max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/5 rounded-2xl overflow-hidden">
           {stats.map((s, i) => (
-            <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-              className="text-center px-8 py-8">
-              <div className="text-4xl lg:text-5xl font-black text-blue-400 mb-2">
+            <motion.div key={i} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-[#03070f]/80 text-center px-6 py-8">
+              <div className="text-3xl lg:text-4xl font-black text-blue-400 mb-1">
                 <CountUp to={s.value} suffix={s.suffix} />
               </div>
-              <div className="text-slate-400 text-sm">{s.label}</div>
+              <div className="text-white text-sm font-semibold mb-0.5">{s.label}</div>
+              <div className="text-slate-600 text-xs">{s.sub}</div>
             </motion.div>
           ))}
         </div>

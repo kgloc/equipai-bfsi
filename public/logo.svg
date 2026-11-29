@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="zap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Rounded square background -->
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <!-- Subtle inner shine -->
+  <rect width="200" height="200" rx="44" fill="url(#bg)" opacity="0.3"/>
+  <ellipse cx="80" cy="60" rx="60" ry="40" fill="white" opacity="0.06"/>
+  <!-- Zap bolt icon -->
+  <path d="M114 24L72 108h40L86 176l72-100h-44z" fill="url(#zap)" filter="url(#glow)"/>
+  <!-- Neural dots -->
+  <circle cx="48" cy="52" r="5" fill="white" opacity="0.4"/>
+  <circle cx="152" cy="52" r="5" fill="white" opacity="0.4"/>
+  <circle cx="48" cy="148" r="5" fill="white" opacity="0.4"/>
+  <circle cx="152" cy="148" r="5" fill="white" opacity="0.4"/>
+  <!-- Connecting lines -->
+  <line x1="48" y1="52" x2="88" y2="100" stroke="white" stroke-width="1.5" opacity="0.2"/>
+  <line x1="152" y1="52" x2="112" y2="100" stroke="white" stroke-width="1.5" opacity="0.2"/>
+  <line x1="48" y1="148" x2="88" y2="100" stroke="white" stroke-width="1.5" opacity="0.2"/>
+  <line x1="152" y1="148" x2="112" y2="100" stroke="white" stroke-width="1.5" opacity="0.2"/>
+</svg>

@@ -7,9 +7,11 @@ const industries = [
     icon: Landmark,
     title: "Commercial Banks",
     sub: "Public & Private sector",
-    desc: "NPA monitoring, treasury dashboards, branch performance analytics, real-time credit risk scoring, and regulatory reporting automation.",
+    desc: "NPA monitoring, treasury dashboards, branch performance analytics, real-time credit risk scoring, and automated regulatory reporting.",
     capabilities: ["NPA Analytics", "Treasury Board", "Branch KPIs", "RBI Returns"],
-    color: "blue",
+    gradient: "from-blue-500 to-blue-700",
+    capBg: "bg-blue-50 text-blue-700",
+    border: "border-blue-100",
   },
   {
     icon: Building2,
@@ -17,7 +19,9 @@ const industries = [
     sub: "Lending & Microfinance",
     desc: "Portfolio health monitoring, collection efficiency AI, liquidity risk triggers, and borrower behaviour analytics for NBFC-scale portfolios.",
     capabilities: ["Collection AI", "Liquidity Risk", "Borrower Scoring", "PAR Tracking"],
-    color: "indigo",
+    gradient: "from-indigo-500 to-indigo-700",
+    capBg: "bg-indigo-50 text-indigo-700",
+    border: "border-indigo-100",
   },
   {
     icon: TrendingUp,
@@ -25,15 +29,19 @@ const industries = [
     sub: "Asset Management",
     desc: "Real-time NAV, AUM flow analysis, fund performance attribution, broker analytics, and AI-powered distributor insights.",
     capabilities: ["NAV Dashboard", "AUM Flow", "Fund Attribution", "Distributor AI"],
-    color: "violet",
+    gradient: "from-violet-500 to-violet-700",
+    capBg: "bg-violet-50 text-violet-700",
+    border: "border-violet-100",
   },
   {
     icon: CreditCard,
     title: "Fintech & Payments",
     sub: "Digital Payments",
-    desc: "Transaction monitoring, real-time fraud detection signals, merchant analytics dashboard, and dispute resolution automation.",
+    desc: "Real-time fraud detection, transaction monitoring, merchant analytics, and dispute resolution automation.",
     capabilities: ["Fraud Detection", "Merchant Board", "Dispute Automation", "Txn Monitor"],
-    color: "cyan",
+    gradient: "from-cyan-500 to-cyan-700",
+    capBg: "bg-cyan-50 text-cyan-700",
+    border: "border-cyan-100",
   },
   {
     icon: PiggyBank,
@@ -41,7 +49,9 @@ const industries = [
     sub: "Life & General",
     desc: "Claims analytics, underwriting risk AI, policy lapse prediction, premium forecasting, and agent performance dashboards.",
     capabilities: ["Claims Analytics", "Lapse Prediction", "Underwriting AI", "Agent KPIs"],
-    color: "emerald",
+    gradient: "from-emerald-500 to-emerald-700",
+    capBg: "bg-emerald-50 text-emerald-700",
+    border: "border-emerald-100",
   },
   {
     icon: BarChart2,
@@ -49,61 +59,49 @@ const industries = [
     sub: "Trading & Research",
     desc: "Market microstructure analysis, algo signal dashboards, regulatory reporting AI, and institutional-grade analytics infrastructure.",
     capabilities: ["Algo Signals", "Microstructure", "SEBI Reports", "Risk Analytics"],
-    color: "amber",
+    gradient: "from-amber-500 to-orange-600",
+    capBg: "bg-amber-50 text-amber-700",
+    border: "border-amber-100",
   },
 ];
 
-const colorMap: Record<string, { border: string; icon: string; tag: string }> = {
-  blue:   { border: "border-blue-500/15",   icon: "from-blue-600 to-blue-800",     tag: "bg-blue-500/10 text-blue-400"    },
-  indigo: { border: "border-indigo-500/15", icon: "from-indigo-600 to-indigo-800", tag: "bg-indigo-500/10 text-indigo-400"},
-  violet: { border: "border-violet-500/15", icon: "from-violet-600 to-violet-800", tag: "bg-violet-500/10 text-violet-400"},
-  cyan:   { border: "border-cyan-500/15",   icon: "from-cyan-600 to-cyan-800",     tag: "bg-cyan-500/10 text-cyan-400"    },
-  emerald:{ border: "border-emerald-500/15",icon: "from-emerald-600 to-emerald-800",tag:"bg-emerald-500/10 text-emerald-400"},
-  amber:  { border: "border-amber-500/15",  icon: "from-amber-600 to-orange-700",  tag: "bg-amber-500/10 text-amber-400"  },
-};
-
 export default function Industries() {
   return (
-    <section id="industries" className="relative py-24 overflow-hidden">
-      <div className="absolute inset-0 grid-bg opacity-25" />
-
-      <div className="relative max-w-7xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+    <section id="industries" className="relative py-24 section-stripe">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase glass gradient-border text-blue-400 mb-5">Who We Serve</span>
-          <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
-            Every Segment of Indian <span className="text-blue-400">Financial Services</span>
+          <div className="badge-blue mx-auto mb-5 w-fit">Who We Serve</div>
+          <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+            Every Segment of Indian <span className="text-blue-600">Financial Services</span>
           </h2>
-          <p className="text-slate-400 text-base max-w-2xl mx-auto">
+          <p className="text-slate-500 text-base max-w-2xl mx-auto">
             Tailored solutions for every vertical — not one-size-fits-all tools repackaged for BFSI.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {industries.map((ind, i) => {
-            const c = colorMap[ind.color];
-            return (
-              <motion.div key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className={`glass rounded-2xl p-6 border ${c.border} group hover:-translate-y-1 transition-all duration-300`}>
-                <div className="flex items-start gap-4 mb-4">
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.icon} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
-                    <ind.icon className="w-5 h-5 text-white" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-white text-sm">{ind.title}</h3>
-                    <div className="text-xs text-slate-500">{ind.sub}</div>
-                  </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {industries.map((ind, i) => (
+            <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+              className={`card bg-white p-6 border ${ind.border} group`}>
+              <div className="flex items-start gap-4 mb-4">
+                <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${ind.gradient} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
+                  <ind.icon className="w-5 h-5 text-white" />
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">{ind.desc}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {ind.capabilities.map((cap) => (
-                    <span key={cap} className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${c.tag}`}>{cap}</span>
-                  ))}
+                <div>
+                  <h3 className="font-bold text-slate-900 text-sm">{ind.title}</h3>
+                  <div className="text-xs text-slate-400">{ind.sub}</div>
                 </div>
-              </motion.div>
-            );
-          })}
+              </div>
+              <p className="text-slate-500 text-sm leading-relaxed mb-4">{ind.desc}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {ind.capabilities.map((cap) => (
+                  <span key={cap} className={`text-[10px] px-2.5 py-1 rounded-full font-semibold ${ind.capBg}`}>{cap}</span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

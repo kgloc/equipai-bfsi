@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 const links = {
   Services: ["BFSI Applications", "AI Agents", "Process Automation", "Analytics", "Dashboards", "Digital Transformation", "DIY Journey"],
   Solutions: ["Credit Intelligence", "Risk & Compliance", "Market Dashboards", "Regulatory Reporting", "Portfolio Analytics"],
@@ -9,7 +7,7 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/5 bg-black/20">
+    <footer className="bg-slate-900 text-white">
       <div className="max-w-7xl mx-auto px-6 pt-14 pb-8">
         {/* Top */}
         <div className="grid md:grid-cols-5 gap-10 mb-12">
@@ -20,10 +18,10 @@ export default function Footer() {
               <img src="/logo.svg" alt="EquipAI" className="w-8 h-8 rounded-lg" />
               <div>
                 <div className="text-white font-bold text-sm leading-none">Equip<span className="text-blue-400">AI</span></div>
-                <div className="text-[10px] text-slate-600 tracking-widest uppercase">BFSI</div>
+                <div className="text-[10px] text-slate-500 tracking-widest uppercase">BFSI</div>
               </div>
             </div>
-            <p className="text-slate-500 text-xs leading-relaxed mb-4">
+            <p className="text-slate-400 text-xs leading-relaxed mb-4">
               AI-native platform for Indian BFSI — built by finance and AI experts.
             </p>
             <a href="mailto:bfsi@equipai.in" className="text-xs text-blue-400 hover:text-blue-300 transition-colors">
@@ -38,7 +36,7 @@ export default function Footer() {
               <ul className="space-y-2.5">
                 {items.map((item) => (
                   <li key={item}>
-                    <a href="#" className="text-slate-500 text-xs hover:text-slate-300 transition-colors">{item}</a>
+                    <a href="#" className="text-slate-400 text-xs hover:text-white transition-colors">{item}</a>
                   </li>
                 ))}
               </ul>
@@ -47,12 +45,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/5 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-slate-600 text-xs">© 2025 EquipAI Technologies. AI Solutions for Indian BFSI. Made in India 🇮🇳</p>
-          <div className="flex gap-6 text-xs text-slate-600">
-            <a href="#" className="hover:text-slate-400 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-slate-400 transition-colors">Terms of Service</a>
-            <a href="https://equipai-msme.vercel.app" className="hover:text-slate-400 transition-colors">MSME Platform</a>
+        <div className="border-t border-slate-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-slate-500 text-xs">© 2025 EquipAI Technologies. AI Solutions for Indian BFSI. Made in India 🇮🇳</p>
+          <div className="flex gap-6 text-xs text-slate-500">
+            <a href="#" className="hover:text-slate-300 transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-slate-300 transition-colors">Terms of Service</a>
+            <a href="https://equipai-msme.vercel.app" className="hover:text-slate-300 transition-colors">MSME Platform</a>
           </div>
         </div>
       </div>

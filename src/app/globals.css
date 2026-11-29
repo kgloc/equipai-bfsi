@@ -1,37 +1,90 @@
 @import "tailwindcss";
 
-:root { --background: #03070f; --foreground: #e8edf5; }
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+}
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { background: var(--background); color: var(--foreground); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
 
-@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-16px)} }
-@keyframes pulse-glow { 0%,100%{opacity:.3;transform:scale(1)} 50%{opacity:.7;transform:scale(1.06)} }
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+@keyframes pulse-glow { 0%,100%{opacity:.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.04)} }
 @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
 @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
 @keyframes bar-rise { from{height:0} to{height:var(--h)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
 
 .animate-float { animation: float 5s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-.ticker { animation: ticker 30s linear infinite; }
+.ticker { animation: ticker 32s linear infinite; }
 
+/* Professional shimmer — blue only */
 .shimmer-text {
-  background: linear-gradient(90deg,#93c5fd,#60a5fa,#818cf8,#60a5fa,#93c5fd);
+  background: linear-gradient(90deg,#1d4ed8,#2563eb,#3b82f6,#2563eb,#1d4ed8);
   background-size: 200% auto;
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: shimmer 4s linear infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 5s linear infinite;
 }
-.shimmer-gold {
-  background: linear-gradient(90deg,#fbbf24,#f59e0b,#fcd34d,#fbbf24);
-  background-size: 200% auto;
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  animation: shimmer 3s linear infinite;
+
+/* Light card */
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  transition: box-shadow .25s ease, transform .25s ease;
 }
-.glass { background:rgba(255,255,255,.04); backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,.08); }
-.glass-hover { transition:all .3s ease; }
-.glass-hover:hover { background:rgba(255,255,255,.07); border-color:rgba(96,165,250,.3); transform:translateY(-4px); box-shadow:0 20px 60px rgba(96,165,250,.1); }
-.gradient-border { position:relative; }
-.gradient-border::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1px; background:linear-gradient(135deg,#3b82f6,#8b5cf6,#06b6d4); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
-.hero-glow { background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(59,130,246,.25),transparent); }
-.grid-bg { background-image:linear-gradient(rgba(59,130,246,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.06) 1px,transparent 1px); background-size:80px 80px; }
+.card:hover {
+  box-shadow: 0 8px 25px rgba(37,99,235,.10), 0 2px 8px rgba(0,0,0,.05);
+  transform: translateY(-2px);
+}
+
+/* Subtle section stripe */
+.section-stripe {
+  background: #f8fafc;
+}
+
+/* Gradient border badge */
+.badge-blue {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .375rem 1rem;
+  border-radius: 9999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Grid background — very subtle */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(37,99,235,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Hero gradient overlay */
+.hero-glow {
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(37,99,235,.07), transparent);
+}
+
+/* Divider gradient */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #e2e8f0, transparent);
+}

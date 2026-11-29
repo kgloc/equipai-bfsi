@@ -5,108 +5,116 @@ import { BarChart3, AlertTriangle, LineChart, Database, Shield, BrainCircuit, Fi
 const solutions = [
   {
     icon: BrainCircuit,
+    gradient: "from-blue-500 to-blue-700",
     accent: "blue",
     title: "AI-Powered Credit Intelligence",
-    desc: "Replace rule-based credit models with ML engines that assess creditworthiness across 300+ behavioral and transactional signals. Approve faster, default less.",
+    desc: "Replace rule-based credit models with ML engines assessing 300+ behavioral signals. Approve faster, default less.",
     metric: "40% lower NPA",
-    highlight: true,
+    featured: true,
   },
   {
     icon: BarChart3,
+    gradient: "from-indigo-500 to-indigo-700",
     accent: "indigo",
     title: "Real-Time Market Dashboard",
-    desc: "Track equities, bonds, forex, and commodities on a single AI-powered panel. Drill from portfolio level to individual instrument in one click — live.",
+    desc: "Track equities, bonds, forex, and commodities live. Drill from portfolio to instrument in one click.",
     metric: "< 300ms latency",
   },
   {
     icon: AlertTriangle,
+    gradient: "from-amber-500 to-orange-600",
     accent: "amber",
     title: "Risk Assessment & Triggers",
-    desc: "Automated risk scoring across credit, market, and liquidity. Triggers fire the moment thresholds are breached — before it hits your P&L.",
+    desc: "Automated risk scoring across credit, market, and liquidity. Triggers fire the moment thresholds are breached.",
     metric: "Real-time alerts",
   },
   {
     icon: LineChart,
+    gradient: "from-violet-500 to-violet-700",
     accent: "violet",
     title: "Portfolio Performance Analytics",
-    desc: "Segment-wise P&L attribution, drawdown analysis, Sharpe ratio, and VaR — computed live. No manual Excel exports, no overnight batch runs.",
+    desc: "Segment P&L attribution, drawdown, Sharpe, VaR — computed live. No manual Excel or overnight batch runs.",
     metric: "Zero manual work",
   },
   {
     icon: Shield,
+    gradient: "from-rose-500 to-rose-700",
     accent: "rose",
     title: "Compliance & Audit AI",
-    desc: "Automated RBI/SEBI compliance checks, AML screening, and audit trail generation. Stay ahead of regulators — not behind them.",
+    desc: "Automated RBI/SEBI checks, AML screening, and audit trail generation. Stay ahead of regulators.",
     metric: "50% ops cost cut",
   },
   {
     icon: Database,
+    gradient: "from-cyan-500 to-cyan-700",
     accent: "cyan",
     title: "Unified Data Platform",
-    desc: "Ingest from core banking, market feeds, and CRMs into one governed layer. Replace expensive PowerBI/Tableau with purpose-built BFSI intelligence.",
+    desc: "Ingest from core banking, market feeds, and CRMs into one governed layer. Replace expensive BI tools.",
     metric: "One source of truth",
   },
   {
     icon: FileCheck,
+    gradient: "from-emerald-500 to-emerald-700",
     accent: "emerald",
     title: "Regulatory Reporting Automation",
-    desc: "Auto-generate RBI returns, SEBI disclosures, and Basel III reports from live data. Submit on time, every time — without a reporting team.",
+    desc: "Auto-generate RBI returns, SEBI disclosures, and Basel III reports from live data. Submit on time, every time.",
     metric: "90% time saved",
   },
   {
     icon: TrendingUp,
+    gradient: "from-blue-500 to-indigo-600",
     accent: "blue",
     title: "Predictive Macro Signals",
-    desc: "ML models surface high-probability signals on interest rate cycles, sector rotations, and credit spreads before they appear in market consensus.",
+    desc: "ML models surface signals on interest cycles, sector rotations, and credit spreads before market consensus.",
     metric: "India-specific data",
   },
 ];
 
-const accentMap: Record<string, { border: string; icon: string; badge: string; metric: string }> = {
-  blue:   { border: "border-blue-500/15",   icon: "from-blue-600 to-blue-800",     badge: "bg-blue-500/10 text-blue-400",    metric: "text-blue-400"   },
-  indigo: { border: "border-indigo-500/15", icon: "from-indigo-600 to-indigo-800", badge: "bg-indigo-500/10 text-indigo-400", metric: "text-indigo-400" },
-  amber:  { border: "border-amber-500/15",  icon: "from-amber-600 to-orange-700",  badge: "bg-amber-500/10 text-amber-400",  metric: "text-amber-400"  },
-  violet: { border: "border-violet-500/15", icon: "from-violet-600 to-violet-800", badge: "bg-violet-500/10 text-violet-400", metric: "text-violet-400" },
-  rose:   { border: "border-rose-500/15",   icon: "from-rose-600 to-rose-800",     badge: "bg-rose-500/10 text-rose-400",    metric: "text-rose-400"   },
-  cyan:   { border: "border-cyan-500/15",   icon: "from-cyan-600 to-cyan-800",     badge: "bg-cyan-500/10 text-cyan-400",    metric: "text-cyan-400"   },
-  emerald:{ border: "border-emerald-500/15",icon: "from-emerald-600 to-emerald-800",badge:"bg-emerald-500/10 text-emerald-400",metric:"text-emerald-400"},
+type Accent = "blue" | "indigo" | "amber" | "violet" | "rose" | "cyan" | "emerald";
+
+const accentMap: Record<Accent, { badge: string }> = {
+  blue:    { badge: "bg-blue-50 text-blue-700 border-blue-200"      },
+  indigo:  { badge: "bg-indigo-50 text-indigo-700 border-indigo-200"},
+  amber:   { badge: "bg-amber-50 text-amber-700 border-amber-200"   },
+  violet:  { badge: "bg-violet-50 text-violet-700 border-violet-200"},
+  rose:    { badge: "bg-rose-50 text-rose-700 border-rose-200"      },
+  cyan:    { badge: "bg-cyan-50 text-cyan-700 border-cyan-200"      },
+  emerald: { badge: "bg-emerald-50 text-emerald-700 border-emerald-200"},
 };
 
 export default function Solutions() {
   return (
-    <section id="solutions" className="relative py-24 overflow-hidden">
-      <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse 60% 40% at 20% 50%,rgba(59,130,246,.05),transparent),radial-gradient(ellipse 60% 40% at 80% 50%,rgba(99,102,241,.05),transparent)" }} />
-
-      <div className="relative max-w-7xl mx-auto px-6">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+    <section id="solutions" className="relative py-24 section-stripe">
+      <div className="max-w-7xl mx-auto px-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase glass gradient-border text-blue-400 mb-5">Domain Solutions</span>
-          <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
-            Purpose-Built for <span className="text-blue-400">BFSI</span>
+          <div className="badge-blue mx-auto mb-5 w-fit">Domain Solutions</div>
+          <h2 className="text-4xl lg:text-5xl font-black text-slate-900 mb-4">
+            Purpose-Built for <span className="text-blue-600">BFSI</span>
           </h2>
-          <p className="text-slate-400 text-base max-w-2xl mx-auto">
+          <p className="text-slate-500 text-base max-w-2xl mx-auto">
             Not generic BI tools adapted for finance. Every solution is engineered for Indian banks, NBFCs, AMCs, and brokerages.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {solutions.map((s, i) => {
-            const a = accentMap[s.accent];
+            const a = accentMap[s.accent as Accent];
             return (
-              <motion.div key={i} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className={`glass rounded-2xl p-5 border ${a.border} group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden`}>
-                {s.highlight && (
+                className={`card bg-white p-5 group relative overflow-hidden ${s.featured ? "ring-2 ring-blue-200" : ""}`}>
+                {s.featured && (
                   <div className="absolute top-3 right-3">
-                    <span className="text-[9px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-semibold uppercase tracking-wider">Top Pick</span>
+                    <span className="text-[9px] px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold uppercase tracking-wider">Top Pick</span>
                   </div>
                 )}
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${a.icon} flex items-center justify-center mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${s.gradient} flex items-center justify-center mb-4 shadow-md group-hover:scale-110 transition-transform duration-300`}>
                   <s.icon className="w-4.5 h-4.5 text-white" style={{ width: "1.1rem", height: "1.1rem" }} />
                 </div>
-                <h3 className="text-sm font-bold text-white mb-2 leading-snug">{s.title}</h3>
-                <p className="text-slate-400 text-xs leading-relaxed mb-3">{s.desc}</p>
-                <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-semibold ${a.badge}`}>{s.metric}</span>
+                <h3 className="text-sm font-bold text-slate-900 mb-2 leading-snug">{s.title}</h3>
+                <p className="text-slate-500 text-xs leading-relaxed mb-3">{s.desc}</p>
+                <span className={`inline-block text-[10px] px-2 py-0.5 rounded-full font-semibold border ${a.badge}`}>{s.metric}</span>
               </motion.div>
             );
           })}
